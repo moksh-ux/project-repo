@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Confetti dashboard | Confetti</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="party-app"><aside class="icon-sidebar"><a class="profile-bubble" href="index.html" title="Confetti home">✦</a><a class="side-icon active" href="index.html" title="Dashboard" aria-label="Dashboard" aria-current="page"><span>⌂</span><small>Dashboard</small></a>
+<a class="side-icon " href="guests.html" title="Guests" aria-label="Guests"><span>♧</span><small>Guests</small></a>
+<a class="side-icon " href="budget.html" title="Budget" aria-label="Budget"><span>₹</span><small>Budget</small></a>
+<a class="side-icon " href="suppliers.html" title="Suppliers" aria-label="Suppliers"><span>✧</span><small>Suppliers</small></a>
+<a class="side-icon " href="checklist.html" title="Checklist" aria-label="Checklist"><span>☑</span><small>Checklist</small></a>
+<a class="side-icon " href="gifts.html" title="Gifts" aria-label="Gifts"><span>🎁</span><small>Gifts</small></a><div class="side-spacer"></div><button class="side-icon" onclick="openModal('settingsModal')" title="Settings"><span>⚙</span><small>Settings</small></button></aside>
+<main class="main-area"><header class="top-header"><div><div class="tiny-kicker">CONFETTI · EVERY DETAIL. EVERY CELEBRATION.</div><h1>Confetti dashboard</h1><p class="header-description">Your celebration, beautifully organised.</p></div><div class="header-actions"><button class="pink-button" onclick="openModal('eventModal')">✎ Edit event</button></div></header>
+<div class="workspace"><div class="main-column"><h2 class="party-name" id="partyHeading">Confetti</h2><section class="birthday-banner" id="overview">
+<div class="banner-date">
+<div class="calendar-top">✦</div>
+<div class="date-big" id="bannerDate">—</div>
+<div class="date-caption" id="countdownText">Your party is getting closer!</div>
+</div>
+<div class="banner-art">
+<div class="confetti confetti-one">✦</div>
+<div class="confetti confetti-two">✧</div>
+<div class="person person-one"><span>●</span><b></b><i></i></div>
+<div class="person person-two"><span>●</span><b></b><i></i></div>
+<div class="person person-three"><span>●</span><b></b><i></i></div>
+<div class="balloon balloon-green"></div>
+<div class="balloon balloon-pink"></div>
+<div class="balloon balloon-purple"></div>
+<div class="banner-message">Let's make<br/>some memories!</div>
+</div>
+<div class="party-hat">🎉</div>
+</section><section class="overview-row">
+<article class="mini-card todo-count">
+<div class="mini-card-title">To-do</div>
+<div class="mini-number" id="todoNumber">0</div>
+<div class="mini-card-foot"><span class="pink-dot"></span> tasks left</div>
+<button class="mini-link" onclick="location.href='checklist.html'">VIEW LIST →</button>
+</article>
+<article class="mini-card guest-count" id="guests">
+<div class="mini-card-title">Guests</div>
+<div class="mini-number" id="guestNumber">0</div>
+<div class="mini-card-foot"><span class="green-dot"></span> invited so far</div>
+<button class="mini-link" onclick="location.href='guests.html'">VIEW GUESTS →</button>
+</article>
+<article class="budget-card" id="budget">
+<div class="budget-card-heading">
+<div><div class="mini-card-title">Party budget</div><h2 id="budgetHeading">₹0</h2></div>
+<button class="edit-budget" onclick="editBudget()">✎</button>
+</div>
+<div class="budget-line">
+<div class="budget-label"><span>Planned</span><b id="plannedValue">₹0</b></div>
+<div class="bar"><span id="plannedBar"></span></div>
+</div>
+<div class="budget-line">
+<div class="budget-label"><span>Expenses</span><b id="expenseValue">₹0</b></div>
+<div class="bar expense-bar"><span id="expenseBar"></span></div>
+</div>
+<div class="budget-line">
+<div class="budget-label"><span>Available</span><b id="availableValue">₹0</b></div>
+<div class="bar available-bar"><span id="availableBar"></span></div>
+</div>
+<div class="budget-caption">BUDGET OVERVIEW <button onclick="location.href='budget.html'">VIEW BUDGET →</button></div>
+</article>
+</section><section class="detail-panel"><div class="section-title"><div><h2>Your planning space</h2><p class="detail-description">Choose a section to manage your celebration.</p></div></div><div class="quick-grid"><a class="quick-card supplier-lilac" href="guests.html"><span>♧</span><b>Guest list</b><small>Invitations & RSVPs</small><strong>Open →</strong></a><a class="quick-card supplier-green" href="budget.html"><span>₹</span><b>Budget</b><small>Expenses & available balance</small><strong>Open →</strong></a><a class="quick-card supplier-blue" href="suppliers.html"><span>✧</span><b>Suppliers</b><small>Venue, cake & entertainers</small><strong>Open →</strong></a><a class="quick-card supplier-yellow" href="checklist.html"><span>☑</span><b>Checklist</b><small>Track planning progress</small><strong>Open →</strong></a><a class="quick-card supplier-pink" href="gifts.html"><span>🎁</span><b>Return gifts</b><small>Hampers & gift ideas</small><strong>Open →</strong></a></div></section></div><aside class="right-column"><section class="right-card" id="timeline">
+<div class="right-title"><h2>To-do</h2><button onclick="location.href='checklist.html'">•••</button></div>
+<div class="date-stamp"><span id="timelineDate">PARTY TASKS</span></div>
+<div class="timeline-list" id="timelineList">
+<div class="timeline-item"><span class="timeline-check">✓</span><div><b>Choose a party theme</b><small>Let's decide on the colours!</small></div></div>
+<div class="timeline-item"><span class="timeline-check">✓</span><div><b>Confirm the venue</b><small>Check the booking details</small></div></div>
+<div class="timeline-item"><span class="timeline-check">○</span><div><b>Order the birthday cake</b><small>Choose a flavour and design</small></div></div>
+</div>
+<button class="outline-button" onclick="location.href='checklist.html'">VIEW ALL TASKS <span>＋</span></button>
+</section><section class="gift-card" id="gifts">
+<div class="gift-art">🎀</div>
+<div class="gift-copy"><span>DON'T FORGET</span><h3>Set up your<br/>gift list!</h3><p>Make every little guest feel special.</p><button onclick="location.href='gifts.html'">CREATE GIFT LIST →</button></div>
+</section><section class="right-card quick-notes">
+<div class="right-title"><h2>Party notes</h2><button onclick="editNotes()">✎</button></div>
+<p id="notesText">Add little ideas, reminders and details here. Keep all your party thoughts together.</p>
+</section></aside></div>
+<footer class="right-footer">CONFETTI · MADE WITH <span>♥</span> FOR HAPPY MOMENTS · SAVED ON THIS DEVICE</footer></main></div>
+<div class="modal" id="eventModal"><div class="modal-box"><button class="close" onclick="closeModal('eventModal')">×</button><span class="section-kicker">PERSONALISE YOUR DAY</span><h2>Party details</h2><form id="eventForm"><label>Party name<input id="partyName" placeholder="Confetti" required=""/></label><label>Party date<input id="partyDate" required="" type="date"/></label><button class="pink-button submit-button">Save details</button></form></div></div>
+<div class="modal" id="guestModal"><div class="modal-box"><button class="close" onclick="closeModal('guestModal')">×</button><span class="section-kicker">YOUR FAVOURITE PEOPLE</span><h2>Add a guest</h2><form id="guestForm"><label>Guest name<input id="guestName" placeholder="Name" required=""/></label><label>RSVP status<select id="guestStatus"><option>Invited</option><option>Confirmed</option><option>Maybe</option><option>Declined</option></select></label><label>Number of people<input id="guestSize" type="number" min="1" max="1000" step="1" value="1" required></label><button class="pink-button submit-button">Add guest</button></form></div></div>
+<div class="modal" id="expenseModal"><div class="modal-box"><button class="close" onclick="closeModal('expenseModal')">×</button><span class="section-kicker">KEEP AN EYE ON THE BUDGET</span><h2>Add an expense</h2><form id="expenseForm"><label>Expense name<input id="expenseName" placeholder="Decorations" required=""/></label><label>Amount (₹)<input id="expenseAmount" min="1" placeholder="2500" required="" type="number"/></label><button class="pink-button submit-button">Add expense</button></form></div></div>
+<div class="modal" id="supplierModal"><div class="modal-box"><button class="close" onclick="closeModal('supplierModal')">×</button><span class="section-kicker">FIND YOUR PARTY PEOPLE</span><h2>Add a supplier</h2><form id="supplierForm"><label>Service<select id="supplierType"><option>Venue</option><option>Magician</option><option>Face painter</option><option>DJ &amp; music</option><option>Custom cake</option><option>Return gifts</option><option>Photographer</option><option>Other</option></select></label><label>Supplier / business name<input id="supplierName" placeholder="Business name" required=""/></label><label>Status<select id="supplierStatus"><option>To contact</option><option>Contacted</option><option>Booked</option></select></label><label>Estimated unpaid cost (₹)<input id="supplierCost" type="number" min="0" step="0.01" value="0" required></label><button class="pink-button submit-button">Save supplier</button></form></div></div>
+<div class="modal" id="giftModal"><div class="modal-box"><button class="close" onclick="closeModal('giftModal')">×</button><span class="section-kicker">A LITTLE SOMETHING TO TAKE HOME</span><h2>Gift list</h2><form id="giftForm"><label>Gift idea<input id="giftName" placeholder="Personalised gift hamper" required=""/></label><button class="pink-button submit-button">Add gift idea</button></form></div></div>
+<div class="modal" id="settingsModal"><div class="modal-box"><button class="close" onclick="closeModal('settingsModal')">×</button><span class="section-kicker">YOUR PLANNING SPACE</span><h2>Dashboard settings</h2><p class="modal-note">Your entries are saved in this browser using localStorage. Use the Edit event button to change your party details.</p><button class="pink-button submit-button" onclick="closeModal('settingsModal')">Got it</button></div></div><script src="script.js"></script></body></html>

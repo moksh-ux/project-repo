@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confetti | Birthday Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="party-app">
+        <aside class="icon-sidebar">
+            <div class="profile-bubble">P</div>
+            <button class="side-icon active" title="Dashboard">⌂</button>
+            <a class="side-icon" href="#overview" title="Overview">◷</a>
+            <a class="side-icon" href="#checklist" title="To-do list">☑</a>
+            <a class="side-icon" href="#budget" title="Budget">＄</a>
+            <a class="side-icon" href="#guests" title="Guests">♧</a>
+            <a class="side-icon" href="#suppliers" title="Suppliers">🛒</a>
+            <a class="side-icon" href="#gifts" title="Gifts">♧</a>
+            <div class="side-spacer"></div>
+            <button class="side-icon" onclick="openModal('settingsModal')" title="Settings">⚙</button>
+        </aside>
+
+        <main class="main-area">
+            <header class="top-header">
+                <div>
+                    <div class="tiny-kicker">YOUR SPECIAL DAY, ALL IN ONE PLACE</div>
+                    <h1 id="partyHeading">Confetti <span class="edit-heading" onclick="openModal('eventModal')">✎</span></h1>
+                </div>
+                <div class="header-actions">
+                    <button class="round-action" onclick="showNotifications()" title="Notifications">♧<i></i></button>
+                    <button class="round-action" onclick="showNotifications()" title="Reminders">♧<i></i></button>
+                    <div class="user-avatar">P</div>
+                    <button class="menu-button" onclick="openModal('eventModal')">☰</button>
+                </div>
+            </header>
+
+            <div class="workspace">
+                <div class="main-column">
+                    <section class="birthday-banner" id="overview">
+                        <div class="banner-date">
+                            <div class="calendar-top">✦</div>
+                            <div class="date-big" id="bannerDate">12/19/2026</div>
+                            <div class="date-caption" id="countdownText">Your party is getting closer!</div>
+                        </div>
+                        <div class="banner-art">
+                            <div class="confetti confetti-one">✦</div>
+                            <div class="confetti confetti-two">✧</div>
+                            <div class="person person-one"><span>●</span><b></b><i></i></div>
+                            <div class="person person-two"><span>●</span><b></b><i></i></div>
+                            <div class="person person-three"><span>●</span><b></b><i></i></div>
+                            <div class="balloon balloon-green"></div>
+                            <div class="balloon balloon-pink"></div>
+                            <div class="balloon balloon-purple"></div>
+                            <div class="banner-message">Let's make<br>some memories!</div>
+                        </div>
+                        <div class="party-hat">🎉</div>
+                    </section>
+
+                    <section class="overview-row">
+                        <article class="mini-card todo-count">
+                            <div class="mini-card-title">To-do</div>
+                            <div class="mini-number" id="todoNumber">15</div>
+                            <div class="mini-card-foot"><span class="pink-dot"></span> tasks left</div>
+                            <button class="mini-link" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})">VIEW LIST →</button>
+                        </article>
+                        <article class="mini-card guest-count" id="guests">
+                            <div class="mini-card-title">Guests</div>
+                            <div class="mini-number" id="guestNumber">0</div>
+                            <div class="mini-card-foot"><span class="green-dot"></span> invited so far</div>
+                            <button class="mini-link" onclick="openModal('guestModal')">ADD GUEST +</button>
+                        </article>
+                        <article class="budget-card" id="budget">
+                            <div class="budget-card-heading">
+                                <div><div class="mini-card-title">Party budget</div><h2 id="budgetHeading">₹60,700.00</h2></div>
+                                <button class="edit-budget" onclick="editBudget()">✎</button>
+                            </div>
+                            <div class="budget-line">
+                                <div class="budget-label"><span>Planned</span><b id="plannedValue">₹2,365.00</b></div>
+                                <div class="bar"><span id="plannedBar"></span></div>
+                            </div>
+                            <div class="budget-line">
+                                <div class="budget-label"><span>Expenses</span><b id="expenseValue">₹23,948.00</b></div>
+                                <div class="bar expense-bar"><span id="expenseBar"></span></div>
+                            </div>
+                            <div class="budget-line">
+                                <div class="budget-label"><span>Available</span><b id="availableValue">₹39,122.00</b></div>
+                                <div class="bar available-bar"><span id="availableBar"></span></div>
+                            </div>
+                            <div class="budget-caption">BUDGET OVERVIEW <button onclick="openModal('expenseModal')">＋ ADD EXPENSE</button></div>
+                        </article>
+                    </section>
+
+                    <section class="supplier-section" id="suppliers">
+                        <div class="section-title">
+                            <div><span class="section-kicker">MAKE IT HAPPEN</span><h2>Available suppliers</h2></div>
+                            <button class="pink-button" onclick="openModal('supplierModal')">＋ Add supplier</button>
+                        </div>
+                        <div class="supplier-grid" id="supplierGrid">
+                            <article class="supplier-card supplier-lilac"><div class="supplier-emoji">🏰</div><b>Venue</b><span>Find your perfect place</span><button onclick="addQuickSupplier('Venue')">Explore →</button></article>
+                            <article class="supplier-card supplier-blue"><div class="supplier-emoji">🎩</div><b>Magician</b><span>A little party magic</span><button onclick="addQuickSupplier('Magician')">Explore →</button></article>
+                            <article class="supplier-card supplier-yellow"><div class="supplier-emoji">🎨</div><b>Face painter</b><span>Colourful little faces</span><button onclick="addQuickSupplier('Face painter')">Explore →</button></article>
+                            <article class="supplier-card supplier-green"><div class="supplier-emoji">🎧</div><b>DJ & music</b><span>Get everyone dancing</span><button onclick="addQuickSupplier('DJ & music')">Explore →</button></article>
+                            <article class="supplier-card supplier-pink"><div class="supplier-emoji">🎂</div><b>Custom cake</b><span>The sweetest centrepiece</span><button onclick="addQuickSupplier('Custom cake')">Explore →</button></article>
+                            <article class="supplier-card supplier-peach"><div class="supplier-emoji">🎁</div><b>Return gifts</b><span>Take-home happiness</span><button onclick="addQuickSupplier('Return gifts')">Explore →</button></article>
+                        </div>
+                        <div class="added-suppliers" id="addedSuppliers"></div>
+                    </section>
+
+                    <section class="bottom-row">
+                        <div class="soft-tip">
+                            <span>✦ A LITTLE REMINDER</span>
+                            <p>It's not about having a perfect party. It's about making happy memories together.</p>
+                        </div>
+                        <div class="checklist-panel" id="checklist">
+                            <div class="section-title"><div><span class="section-kicker">STAY ON TOP OF IT</span><h2>My to-do list</h2></div><button class="pink-button" onclick="addTask()">＋ Add task</button></div>
+                            <div id="taskList"></div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside class="right-column">
+                    <section class="right-card" id="timeline">
+                        <div class="right-title"><h2>To-do</h2><button onclick="addTask()">•••</button></div>
+                        <div class="date-stamp">DECEMBER <b>2026</b></div>
+                        <div class="timeline-list" id="timelineList">
+                            <div class="timeline-item"><span class="timeline-check">✓</span><div><b>Choose a party theme</b><small>Let's decide on the colours!</small></div></div>
+                            <div class="timeline-item"><span class="timeline-check">✓</span><div><b>Confirm the venue</b><small>Check the booking details</small></div></div>
+                            <div class="timeline-item"><span class="timeline-check">○</span><div><b>Order the birthday cake</b><small>Choose a flavour and design</small></div></div>
+                        </div>
+                        <button class="outline-button" onclick="document.getElementById('checklist').scrollIntoView({behavior:'smooth'})">VIEW ALL TASKS <span>＋</span></button>
+                    </section>
+
+                    <section class="gift-card" id="gifts">
+                        <div class="gift-art">🎀</div>
+                        <div class="gift-copy"><span>DON'T FORGET</span><h3>Set up your<br>gift list!</h3><p>Make every little guest feel special.</p><button onclick="openModal('giftModal')">CREATE GIFT LIST →</button></div>
+                    </section>
+
+                    <section class="right-card quick-notes">
+                        <div class="right-title"><h2>Party notes</h2><button onclick="editNotes()">✎</button></div>
+                        <p id="notesText">Add little ideas, reminders and details here. Keep all your party thoughts together.</p>
+                    </section>
+                    <div class="right-footer">MADE WITH <span>♥</span> FOR HAPPY MOMENTS</div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal" id="eventModal"><div class="modal-box"><button class="close" onclick="closeModal('eventModal')">×</button><span class="section-kicker">PERSONALISE YOUR DAY</span><h2>Party details</h2><form id="eventForm"><label>Party name<input id="partyName" required placeholder="Confetti"></label><label>Party date<input id="partyDate" type="date" required></label><button class="pink-button submit-button">Save details</button></form></div></div>
+    <div class="modal" id="guestModal"><div class="modal-box"><button class="close" onclick="closeModal('guestModal')">×</button><span class="section-kicker">YOUR FAVOURITE PEOPLE</span><h2>Add a guest</h2><form id="guestForm"><label>Guest name<input id="guestName" required placeholder="Name"></label><label>RSVP status<select id="guestStatus"><option>Invited</option><option>Confirmed</option><option>Maybe</option></select></label><button class="pink-button submit-button">Add guest</button></form></div></div>
+    <div class="modal" id="expenseModal"><div class="modal-box"><button class="close" onclick="closeModal('expenseModal')">×</button><span class="section-kicker">KEEP AN EYE ON THE BUDGET</span><h2>Add an expense</h2><form id="expenseForm"><label>Expense name<input id="expenseName" required placeholder="Decorations"></label><label>Amount (₹)<input id="expenseAmount" type="number" min="1" required placeholder="2500"></label><button class="pink-button submit-button">Add expense</button></form></div></div>
+    <div class="modal" id="supplierModal"><div class="modal-box"><button class="close" onclick="closeModal('supplierModal')">×</button><span class="section-kicker">FIND YOUR PARTY PEOPLE</span><h2>Add a supplier</h2><form id="supplierForm"><label>Service<select id="supplierType"><option>Venue</option><option>Magician</option><option>Face painter</option><option>DJ & music</option><option>Custom cake</option><option>Return gifts</option><option>Photographer</option><option>Other</option></select></label><label>Supplier / business name<input id="supplierName" required placeholder="Business name"></label><label>Status<select id="supplierStatus"><option>To contact</option><option>Contacted</option><option>Booked</option></select></label><button class="pink-button submit-button">Save supplier</button></form></div></div>
+    <div class="modal" id="giftModal"><div class="modal-box"><button class="close" onclick="closeModal('giftModal')">×</button><span class="section-kicker">A LITTLE SOMETHING TO TAKE HOME</span><h2>Gift list</h2><form id="giftForm"><label>Gift idea<input id="giftName" required placeholder="Personalised gift hamper"></label><button class="pink-button submit-button">Add gift idea</button></form><div id="giftList"></div></div></div>
+    <div class="modal" id="settingsModal"><div class="modal-box"><button class="close" onclick="closeModal('settingsModal')">×</button><span class="section-kicker">YOUR PLANNING SPACE</span><h2>Dashboard settings</h2><p class="modal-note">Your entries are saved in this browser using localStorage. Use the edit event button to change your party details.</p><button class="pink-button submit-button" onclick="closeModal('settingsModal')">Got it</button></div></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
